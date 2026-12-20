@@ -21,4 +21,6 @@
     noto-fonts
     noto-fonts-color-emoji
   ];
+
+  home-manager.sharedModules = [ ./apps.nix ];
 }
