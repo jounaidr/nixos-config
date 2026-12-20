@@ -9,7 +9,6 @@
   };
 
   home.packages = with pkgs; [
-    vscode
     ansible
     kubectl
     opentofu
