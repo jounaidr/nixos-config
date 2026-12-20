@@ -15,4 +15,7 @@
     powerManagement.enable = true; # restores video memory sleep
     package = lib.mkDefault config.boot.kernelPackages.nvidiaPackages.stable;
   };
+  
+  # Increase shader cache to prevent stutters (recompiling shaders)
+  environment.sessionVariables.__GL_SHADER_DISK_CACHE_SIZE = "21474836480"; # 20 GiB
 }
