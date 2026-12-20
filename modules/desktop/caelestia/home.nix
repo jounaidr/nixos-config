@@ -12,7 +12,7 @@ in
     cliphist
     fastfetch
     foot
-    gammastep
+    # gammastep - auto switch nightlight
     hyprpicker
     pwvucontrol
     trash-cli
