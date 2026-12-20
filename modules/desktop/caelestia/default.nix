@@ -10,7 +10,7 @@
   security.soteria.enable = true; # polkit agent, password prompts for admin actions
   services.gnome.gnome-keyring.enable = true; # secrets store the dotfiles start at login
   services.geoclue2.enable = true; # location info
-  programs.thunar.enable = true; #  file manager
+  programs.thunar.enable = true; # file manager
 
   home-manager.sharedModules = [ ./home.nix ];
 }
