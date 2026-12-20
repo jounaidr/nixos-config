@@ -3,12 +3,12 @@
 {
   services.xserver.xkb.layout = "gb";
   security.rtkit.enable = true;
-  
+
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
   };
-  
+
   services.pipewire = {
     enable = true;
     alsa.enable = true;
