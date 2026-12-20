@@ -1,4 +1,4 @@
-# NVIDIA graphics 2080s+
+# NVIDIA graphics support for 2080s+
 # hosts with older GPUs override `open` and `package` (e.g. 1080: false + legacy_580)
 { config, lib, ... }:
 {
