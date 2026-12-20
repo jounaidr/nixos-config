@@ -21,7 +21,7 @@
     { nixpkgs, ... }@inputs:
     let
       user = "jounaidr";
-      
+
       # Builds a NixOS system from ./hosts/<hostname>.
       mkHost =
         hostname:
