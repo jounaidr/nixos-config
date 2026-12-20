@@ -1,4 +1,5 @@
 # SSH client config, private in ~/.ssh/config.local
+{
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
