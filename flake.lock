@@ -1,22 +1,5 @@
 {
   "nodes": {
-    "caelestia-dots": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797223287,
-        "narHash": "sha256-Js2LqBMFRxEgoO+dwgtUi53VR4tIF/7/gurfPuEXRQc=",
-        "owner": "caelestia-dots",
-        "repo": "caelestia",
-        "rev": "0cbe0a172f9a33782a9e37ea66a702688a51441b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "caelestia-dots",
-        "repo": "caelestia",
-        "rev": "0cbe0a172f9a33782a9e37ea66a702688a51441b",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -56,7 +39,6 @@
     },
     "root": {
       "inputs": {
-        "caelestia-dots": "caelestia-dots",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"
       }

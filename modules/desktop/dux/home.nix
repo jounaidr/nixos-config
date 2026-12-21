@@ -61,5 +61,6 @@ in
 
   # Prompt look and terminal greeting
   xdg.configFile."starship.toml".source = ./starship.toml;
+  programs.fish.interactiveShellInit = "set -g fish_color_autosuggestion 909090";
   programs.fish.functions.fish_greeting = "fastfetch";
 }

@@ -7,7 +7,10 @@
     withUWSM = true; # run Hyprland as a systemd session
   };
 
-  programs.dux-shell.enable = true; 
-  
+  programs.dux-shell.enable = true;
+
+  # Secrets store unlocked by the SDDM login
+  services.gnome.gnome-keyring.enable = true;
+
   home-manager.sharedModules = [ ./home.nix ];
 }
