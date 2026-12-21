@@ -5,7 +5,7 @@
 
     ../../modules/core
     ../../modules/desktop/plasma.nix
-    ../../modules/desktop/caelestia
+    ../../modules/desktop/dux
     ../../modules/hardware/bluetooth.nix
     ../../modules/hardware/nvidia.nix
     ../../modules/hardware/corsair.nix
