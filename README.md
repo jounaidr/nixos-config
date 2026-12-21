@@ -1,6 +1,6 @@
 # nixos-config
 
-Declarative configuration for personal NixOS machines. Desktop sessions: KDE Plasma 6, and Hyprland with the [Caelestia](https://github.com/caelestia-dots) shell.
+Declarative configuration for personal NixOS machines. Desktop session includes Hyprland with the [Dux](https://github.com/duxlabs-dev/dux-shell) shell.
 
 ## Layout
 
