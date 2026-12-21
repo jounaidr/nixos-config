@@ -3,7 +3,7 @@
 let
   # Dux stock Hyprland config
   stock = "${pkgs.dux-shell.src}/core/internal/config/embedded";
-  terminal = "kitty";
+  terminal = "foot";
 
   # Dux hyprland.lua with ./hyprland-user.lua appended
   hyprlandLua = pkgs.runCommand "hyprland.lua" { } ''
@@ -23,7 +23,8 @@ in
 {
   home.packages = with pkgs; [
     dux-files # file manager (Super+E)
-    kitty # terminal (Super+T / Super+Enter)
+    foot # terminal (Super+T / Super+Enter)
+    fastfetch
   ];
 
   xdg.configFile."hypr/hyprland.lua".source = hyprlandLua;
@@ -36,4 +37,29 @@ in
       [ -s "$target" ] || run install -m 644 "$file" "$target"
     done
   '';
+
+  # Terminal: translucent foot, colours from Dux (include must stay last)
+  xdg.configFile."foot/foot.ini".text = ''
+    [scrollback]
+    lines=10000
+
+    [cursor]
+    style=beam
+    beam-thickness=1.5
+
+    [colors-dark]
+    alpha=0.78
+    blur=yes
+
+    [main]
+    shell=fish
+    font=JetBrains Mono Nerd Font:size=12
+    pad=25x25
+    dpi-aware=no
+    include=~/.config/foot/dank-colors.ini
+  '';
+
+  # Prompt look and terminal greeting
+  xdg.configFile."starship.toml".source = ./starship.toml;
+  programs.fish.functions.fish_greeting = "fastfetch";
 }
