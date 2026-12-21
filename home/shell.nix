@@ -42,5 +42,6 @@
     tree
     unzip
     yq-go
+    btop
   ];
 }
