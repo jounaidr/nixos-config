@@ -11,7 +11,7 @@
       gd = "git diff";
       gl = "git log";
       gp = "git pull";
-      gc = "git commit -m";
+      gc = "git commit -m /"/"";
     };
   };
 
