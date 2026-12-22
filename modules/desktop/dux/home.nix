@@ -15,7 +15,6 @@ let
     pluginName = "scrolloverview";
     version = inputs.scroll-overview.shortRev;
     src = inputs.scroll-overview;
-    # No Lua in buildInputs: the plugin then builds against Hyprland's own Lua 5.5
     dontUseCmakeConfigure = true; # ships a CMakeLists.txt but builds with make
     enableParallelBuilding = true;
     # Crash fix for Hyprland 0.57 (upstream issue #112); remove once fixed upstream
