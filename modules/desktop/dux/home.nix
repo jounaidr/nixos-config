@@ -25,6 +25,7 @@ in
     dux-files # file manager (Super+E)
     foot # terminal (Super+T / Super+Enter)
     fastfetch
+    adw-gtk3 # GTK3 theme Dux recolours
   ];
 
   xdg.configFile."hypr/hyprland.lua".source = hyprlandLua;
