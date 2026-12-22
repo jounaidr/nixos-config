@@ -1,13 +1,38 @@
 # User dux destktop config
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 let
   # Dux stock Hyprland config
   stock = "${pkgs.dux-shell.src}/core/internal/config/embedded";
   terminal = "foot";
 
-  # Dux hyprland.lua with ./hyprland-user.lua appended
+  # Niri-style overview plugin (github.com/yayuuu/hyprland-scroll-overview)
+  scrollOverview = pkgs.hyprlandPlugins.mkHyprlandPlugin {
+    pluginName = "scrolloverview";
+    version = inputs.scroll-overview.shortRev;
+    src = inputs.scroll-overview;
+    buildInputs = [ pkgs.lua5_4 ];
+    dontUseCmakeConfigure = true; # ships a CMakeLists.txt but builds with make
+    enableParallelBuilding = true;
+    buildPhase = ''
+      runHook preBuild
+      make all
+      runHook postBuild
+    '';
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 scrolloverview.so $out/lib/libscrolloverview.so
+      runHook postInstall
+    '';
+    meta.homepage = "https://github.com/yayuuu/hyprland-scroll-overview";
+  };
+
+  # Dux hyprland.lua, then plugin loads, then ./hyprland-user.lua
   hyprlandLua = pkgs.runCommand "hyprland.lua" { } ''
-    cat ${stock}/hyprland.lua ${./hyprland-user.lua} > $out
+    {
+      cat ${stock}/hyprland.lua
+      echo 'hl.plugin.load("${scrollOverview}/lib/libscrolloverview.so")'
+      cat ${./hyprland-user.lua}
+    } > $out
   '';
 
   # Starting versions of the files for dux in ~/.config/hypr/dms/.
