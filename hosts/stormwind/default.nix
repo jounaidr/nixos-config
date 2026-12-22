@@ -11,6 +11,7 @@
     ../../modules/hardware/corsair.nix
     ../../modules/gaming.nix
     ../../modules/virtualisation.nix
+    ../../modules/nix-ld.nix
   ];
 
   # Local time consistent with windows

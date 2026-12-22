@@ -1,5 +1,5 @@
 # Graphical apps for every desktop added through common.nix.
-{ pkgs, ... }:
+{ ... }:
 {
   programs.firefox = {
     enable = true;
@@ -17,9 +17,6 @@
     };
   };
 
-  # VS Code; Claude Code extension from nixpkgs (marketplace build won't run on NixOS)
-  programs.vscode = {
-    enable = true;
-    profiles.default.extensions = [ pkgs.vscode-extensions.anthropic.claude-code ];
-  };
+  # VS Code; extensions come from the marketplace via Settings Sync
+  programs.vscode.enable = true;
 }
