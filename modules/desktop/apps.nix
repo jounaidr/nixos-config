@@ -17,8 +17,9 @@
     };
   };
 
-  home.packages = with pkgs; [
-    google-chrome
-    vscode
-  ];
+  # VS Code; Claude Code extension from nixpkgs (marketplace build won't run on NixOS)
+  programs.vscode = {
+    enable = true;
+    profiles.default.extensions = [ pkgs.vscode-extensions.anthropic.claude-code ];
+  };
 }
