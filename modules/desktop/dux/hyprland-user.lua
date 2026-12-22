@@ -34,6 +34,4 @@ hl.bind("F6", hl.dsp.exec_cmd("foot"), { description = "App: Foot" })
 -- Light blur behind translucent windows (default size is 8)
 hl.config({ decoration = { blur = { size = 1 } } })
 
-
--- bind F5 window manager plugin
 -- find terminal application launcher which I can configure

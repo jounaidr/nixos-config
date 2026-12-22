@@ -1,5 +1,10 @@
 # User dux destktop config
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 let
   # Dux stock Hyprland config
   stock = "${pkgs.dux-shell.src}/core/internal/config/embedded";
@@ -10,9 +15,15 @@ let
     pluginName = "scrolloverview";
     version = inputs.scroll-overview.shortRev;
     src = inputs.scroll-overview;
-    buildInputs = [ pkgs.lua5_4 ];
+    # No Lua in buildInputs: the plugin then builds against Hyprland's own Lua 5.5
     dontUseCmakeConfigure = true; # ships a CMakeLists.txt but builds with make
     enableParallelBuilding = true;
+    # Crash fix for Hyprland 0.57 (upstream issue #112); remove once fixed upstream
+    postPatch = ''
+      substituteInPlace Window.cpp --replace-fail \
+        'reinterpret_cast<RectFn>(rectHook->m_original)' \
+        'if (!adjusted.damage) adjusted.damage = &ctx.m_data.damage; reinterpret_cast<RectFn>(rectHook->m_original)'
+    '';
     buildPhase = ''
       runHook preBuild
       make all

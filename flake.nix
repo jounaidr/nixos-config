@@ -8,6 +8,12 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Source only; built against pkgs.hyprland in modules/desktop/dux/home.nix
+    scroll-overview = {
+      url = "github:yayuuu/hyprland-scroll-overview";
+      flake = false;
+    };
   };
 
   outputs =
