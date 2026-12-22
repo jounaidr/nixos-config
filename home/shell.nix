@@ -11,7 +11,10 @@
       gd = "git diff";
       gl = "git log";
       gp = "git pull";
-      gc = "git commit -m /"/"";
+      gm = {
+        expansion = "git commit -m \"%\"";
+        setCursor = true; # cursor lands where % is
+      };
     };
   };
 
@@ -42,6 +45,14 @@
     tree
     unzip
     yq-go
-    btop
   ];
+
+  # btop in the terminal colours
+  programs.btop = {
+    enable = true;
+    settings = {
+      color_theme = "TTY";
+      theme_background = false;
+    };
+  };
 }
