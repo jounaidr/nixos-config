@@ -41,7 +41,8 @@
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "scroll-overview": "scroll-overview"
+        "scroll-overview": "scroll-overview",
+        "snglrtty": "snglrtty"
       }
     },
     "scroll-overview": {
@@ -57,6 +58,22 @@
       "original": {
         "owner": "yayuuu",
         "repo": "hyprland-scroll-overview",
+        "type": "github"
+      }
+    },
+    "snglrtty": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1779222263,
+        "narHash": "sha256-e4xz/Rzpdhi+ywWAvEUNS44UVw6+KZfkIQuNlmomppU=",
+        "owner": "the-unknown",
+        "repo": "snglrtty",
+        "rev": "491ef925e2908c03f4a93339cb962bcbf8129058",
+        "type": "github"
+      },
+      "original": {
+        "owner": "the-unknown",
+        "repo": "snglrtty",
         "type": "github"
       }
     }

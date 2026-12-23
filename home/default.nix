@@ -7,6 +7,7 @@
     ./ssh.nix
     ./dev.nix
     ./editor.nix
+    ./snglrtty.nix
   ];
 
   home.username = user;
