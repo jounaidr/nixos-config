@@ -87,7 +87,14 @@ in
     alpha=0.78
     blur=yes
 
+    # Right-click normally pastes the clipboard via Hyprland (hyprland-user.lua); this is
+    # the fallback when it doesn't catch the click: paste the last highlighted text
+    [mouse-bindings]
+    select-extend=none
+    primary-paste=BTN_RIGHT BTN_MIDDLE
+
     [main]
+    selection-target=both # highlighting also copies to the clipboard
     shell=fish
     font=JetBrains Mono Nerd Font:size=12
     pad=25x25

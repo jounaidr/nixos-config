@@ -62,6 +62,15 @@ hl.on("window.active", function(window)
   end
 end)
 
+-- Right-click in foot pastes the clipboard. Foot can only bind the primary selection to a
+-- mouse button, so Hyprland sends it Ctrl+Shift+V (foot's clipboard paste) instead.
+-- Enabled only while foot has focus, so right-click elsewhere is untouched.
+local footPaste = hl.bind("mouse:273", hl.dsp.send_shortcut({ mods = "CTRL SHIFT", key = "V" }), { description = "Foot: paste clipboard" })
+footPaste:set_enabled(false)
+hl.on("window.active", function(window)
+  footPaste:set_enabled(window ~= nil and window.class == "foot")
+end)
+
 -- App shortcuts on keys Dux leaves free.
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"), { description = "App: Firefox" })
 
