@@ -74,6 +74,23 @@ end)
 -- App shortcuts on keys Dux leaves free.
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"), { description = "App: Firefox" })
 
+-- Login layout: btop above the snglrtty visualizer on the left, a terminal (fastfetch) on
+-- the right. Each window opens only after the previous one is placed, so the columns
+-- come out the same every time. The app-ids only mark these windows for this sequence.
+hl.on("hyprland.start", function()
+  hl.exec_cmd("foot --app-id=login-btop btop")
+end)
+hl.on("window.open", function(window)
+  if window.class == "login-btop" then
+    hl.exec_cmd("foot --app-id=login-visualizer snglrtty")
+  elseif window.class == "login-visualizer" then
+    -- The visualizer opened as its own column; pull it under btop, then open the right side
+    hl.dispatch(hl.dsp.focus({ window = "class:^login-btop$" }))
+    hl.dispatch(hl.dsp.layout("consume"))
+    hl.exec_cmd("foot")
+  end
+end)
+
 -- Light blur behind translucent windows (default size is 8)
 hl.config({ decoration = { blur = { size = 1 } } })
 
