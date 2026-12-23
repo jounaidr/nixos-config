@@ -1,4 +1,5 @@
 # Hyprland with Dux Shell (github.com/duxlabs-dev/dux-shell)
+{ config, user, ... }:
 {
   imports = [ ../common.nix ];
 
@@ -9,7 +10,24 @@
 
   programs.dux-shell.enable = true;
 
-  # Secrets store unlocked by the SDDM login
+  # Dux's own login screen (greetd) instead of SDDM, so login looks like the desktop
+  services.displayManager.sddm.enable = false;
+  services.displayManager.dux-greeter = {
+    enable = true;
+    compositor.name = "hyprland";
+    # Wallpaper, colours and settings are copied from the user's Dux each time greetd starts
+    configHome = config.users.users.${user}.home;
+    # Replaces the greeter's built-in Hyprland config; UK layout so the password types right
+    compositor.customConfig = ''
+      hl.env("DMS_RUN_GREETER", "1")
+      hl.config({
+        misc = { disable_hyprland_logo = true },
+        input = { kb_layout = "gb" },
+      })
+    '';
+  };
+
+  # Secrets store unlocked at login (greetd uses the same PAM login stack)
   services.gnome.gnome-keyring.enable = true;
 
   home-manager.sharedModules = [ ./home.nix ];

@@ -1,11 +1,12 @@
 # Shared desktop environment config
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   services.xserver.xkb.layout = "gb";
   security.rtkit.enable = true;
 
+  # Login screen unless the desktop brings its own (Dux does)
   services.displayManager.sddm = {
-    enable = true;
+    enable = lib.mkDefault true;
     wayland.enable = true;
   };
 
