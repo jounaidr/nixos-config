@@ -3,6 +3,28 @@
 -- Adaptive sync (G-Sync / FreeSync) for fullscreen games only
 hl.config({ misc = { vrr = 3 } })
 
+-- WoW fills the screen (fullscreen for Hyprland: no bar or gaps) while the game itself is
+-- told it's a normal window. Real fullscreen changes (app switching, overview) made WoW
+-- re-render at the wrong resolution. Screen stays awake while it has focus.
+-- Title match leaves the Battle.net window (same class) alone.
+hl.window_rule({
+  name = "wow-fullscreen",
+  match = { class = "^steam_app_battlenet$", title = "^World of Warcraft$" },
+  fullscreen_state = "2 0", -- Hyprland: fullscreen, game: not fullscreen
+  idle_inhibit = "focus",
+})
+
+-- Firefox Picture-in-Picture video: small, top-right, on top of everything, on every workspace
+hl.window_rule({
+  name = "firefox-pip",
+  match = { class = "^firefox$", title = "^Picture-in-Picture$" },
+  float = true,
+  pin = true,
+  keep_aspect_ratio = true,
+  size = "640 360",
+  move = "monitor_w-660 60",
+})
+
 -- UK keyboard layout; Hyprland ignores the system xkb setting
 hl.config({ input = { kb_layout = "gb" } })
 
@@ -20,16 +42,28 @@ hl.config({
   },
 })
 
--- Mouse side buttons F-key map. scroll the strip and toggle fullscreen
-hl.bind("F1", hl.dsp.focus({ direction = "l" }), { description = "Mouse: focus left" })
-hl.bind("F3", hl.dsp.focus({ direction = "r" }), { description = "Mouse: focus right" })
-hl.bind("F2", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }), { description = "Mouse: toggle fullscreen" })
-hl.bind("F8", hl.dsp.window.close(), { description = "Mouse: close window" })
--- Scroll overview plugin (loaded in home.nix)
-hl.bind("F5", function() hl.plugin.scrolloverview.overview("toggle all") end, { description = "Overview: toggle" })
+-- Mouse buttons send F-keys. Desktop actions on the desktop; in games the same keys
+-- are ability keys, so these binds switch off while a game window has focus.
+local fkeyBinds = {
+  hl.bind("F1", hl.dsp.focus({ direction = "l" }), { description = "Mouse: focus left" }),
+  hl.bind("F3", hl.dsp.focus({ direction = "r" }), { description = "Mouse: focus right" }),
+  hl.bind("F2", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }), { description = "Mouse: toggle fullscreen" }),
+  hl.bind("F8", hl.dsp.window.close(), { description = "Mouse: close window" }),
+  -- Scroll overview plugin (loaded in home.nix)
+  hl.bind("F5", function() hl.plugin.scrolloverview.overview("toggle all") end, { description = "Overview: toggle" }),
+  hl.bind("F6", hl.dsp.exec_cmd("foot"), { description = "App: Foot" }),
+}
+
+-- Every game run through Proton (umu or Steam) has a steam_app_* window class
+hl.on("window.active", function(window)
+  local inGame = window ~= nil and window.class:match("^steam_app_") ~= nil
+  for _, bind in ipairs(fkeyBinds) do
+    bind:set_enabled(not inGame)
+  end
+end)
+
 -- App shortcuts on keys Dux leaves free.
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"), { description = "App: Firefox" })
-hl.bind("F6", hl.dsp.exec_cmd("foot"), { description = "App: Foot" })
 
 -- Light blur behind translucent windows (default size is 8)
 hl.config({ decoration = { blur = { size = 1 } } })

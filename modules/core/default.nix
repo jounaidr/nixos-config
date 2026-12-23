@@ -2,6 +2,7 @@
 {
   imports = [
     ./nix.nix
+    ./run-binaries.nix
     ./system.nix
     ./users.nix
   ];

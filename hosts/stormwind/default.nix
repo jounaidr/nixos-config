@@ -9,9 +9,8 @@
     ../../modules/hardware/bluetooth.nix
     ../../modules/hardware/nvidia.nix
     ../../modules/hardware/corsair.nix
-    ../../modules/gaming.nix
+    ../../modules/gaming
     ../../modules/virtualisation.nix
-    ../../modules/nix-ld.nix
   ];
 
   # Local time consistent with windows

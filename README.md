@@ -15,6 +15,7 @@ Declarative configuration for personal NixOS machines. Desktop session includes 
 │   ├── core/                 Base conf for each host
 │   ├── desktop/              Desktop sessions (shared config in common.nix)
 │   ├── hardware/             Drivers and device tools
+│   ├── gaming/               Steam and Proton, one file per other launcher (e.g. Battle.net)
 │   └── <feature>.nix         Self-contained features
 └── home/                     User environment (Home Manager)
 ```
