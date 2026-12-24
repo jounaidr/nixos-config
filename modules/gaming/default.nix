@@ -9,6 +9,8 @@
     remotePlay.openFirewall = true;
   };
 
+  boot.kernelModules = [ "ntsync" ]; # Faster Windows thread syncing; Proton uses it when loaded
+
   programs.gamemode.enable = true; # Steam launch option: gamemoderun %command%
   programs.gamescope.enable = true;
 
