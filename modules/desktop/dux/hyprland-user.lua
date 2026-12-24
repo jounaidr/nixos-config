@@ -75,6 +75,9 @@ end)
 -- App shortcuts on keys Dux leaves free.
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"), { description = "App: Firefox" })
 
+-- Scroll overview keybind for in game
+hl.bind("ALT + TAB", function() hl.plugin.scrolloverview.overview("toggle all") end, { description = "Overview: toggle" })
+
 -- Login layout: btop above the snglrtty visualizer on the left, a terminal (fastfetch) on
 -- the right. Each window opens only after the previous one is placed, so the columns
 -- come out the same every time. The app-ids only mark these windows for this sequence.
