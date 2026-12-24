@@ -25,6 +25,9 @@ hl.window_rule({
 -- UK keyboard layout; Hyprland ignores the system xkb setting
 hl.config({ input = { kb_layout = "gb" } })
 
+-- Focus the window under the mouse (Dux turns this off)
+hl.config({ input = { follow_mouse = 1 } })
+
 -- Scrolling layout (niri-style)
 hl.config({ general = { layout = "scrolling" } })
 -- Mouse wheel scrolling in overview plugin
