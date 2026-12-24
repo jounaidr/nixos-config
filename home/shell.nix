@@ -16,8 +16,6 @@
         setCursor = true; # cursor lands where % is
       };
     };
-    # Tab takes the next word of the grey suggestion; with no suggestion, normal completion
-    binds.tab.command = "if commandline --showing-suggestion; commandline -f forward-word; else; commandline -f complete; end";
   };
 
   # Ctrl+R opens Atuin, ↑ uses fish prefix search.
