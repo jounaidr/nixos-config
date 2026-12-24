@@ -3,18 +3,15 @@
 -- Adaptive sync (G-Sync / FreeSync) for fullscreen games only
 hl.config({ misc = { vrr = 3 } })
 
--- WoW fills the screen (fullscreen for Hyprland: no bar or gaps) while the game itself is
--- told it's a normal window. Real fullscreen changes (app switching, overview) made WoW
--- re-render at the wrong resolution. Screen stays awake while it has focus.
--- Title match leaves the Battle.net window (same class) alone.
+-- Fullscreen without telling the game, as real fullscreen changes break its resolution
 hl.window_rule({
   name = "wow-fullscreen",
-  match = { class = "^steam_app_battlenet$", title = "^World of Warcraft$" },
+  match = { class = "^steam_app_battlenet$", title = "^World of Warcraft$" }, -- title excludes Battle.net itself
   fullscreen_state = "2 0", -- Hyprland: fullscreen, game: not fullscreen
   idle_inhibit = "focus",
 })
 
--- Firefox Picture-in-Picture video: small, top-right, on top of everything, on every workspace
+-- Firefox Picture-in-Picture: small, top-right, on every workspace
 hl.window_rule({
   name = "firefox-pip",
   match = { class = "^firefox$", title = "^Picture-in-Picture$" },
@@ -42,20 +39,21 @@ hl.config({
   },
 })
 
--- Mouse buttons send F-keys. Desktop actions on the desktop; in games the same keys
--- are ability keys, so these binds switch off while a game window has focus.
+-- Mouse button F-keys binds, disabled in games; add keys that games also use here
 local fkeyBinds = {
   hl.bind("F1", hl.dsp.focus({ direction = "l" }), { description = "Mouse: focus left" }),
   hl.bind("F3", hl.dsp.focus({ direction = "r" }), { description = "Mouse: focus right" }),
   hl.bind("F2", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }), { description = "Mouse: toggle fullscreen" }),
   hl.bind("F4", hl.dsp.exec_cmd("firefox"), { description = "App: Firefox" }),
   hl.bind("F8", hl.dsp.window.close(), { description = "Mouse: close window" }),
-  -- Scroll overview plugin (loaded in home.nix)
   hl.bind("F5", function() hl.plugin.scrolloverview.overview("toggle all") end, { description = "Overview: toggle" }),
   hl.bind("F6", hl.dsp.exec_cmd("foot"), { description = "App: Foot" }),
 }
+-- Keyboard shortcuts, active everywhere; check Dux's binds before adding a key
+hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"), { description = "App: Firefox" })
+hl.bind("ALT + TAB", function() hl.plugin.scrolloverview.overview("toggle all") end, { description = "Overview: toggle" })
 
--- Every game run through Proton (umu or Steam) has a steam_app_* window class
+-- Proton games all have a steam_app_* class
 hl.on("window.active", function(window)
   local inGame = window ~= nil and window.class:match("^steam_app_") ~= nil
   for _, bind in ipairs(fkeyBinds) do
@@ -63,24 +61,15 @@ hl.on("window.active", function(window)
   end
 end)
 
--- Right-click in foot pastes the clipboard. Foot can only bind the primary selection to a
--- mouse button, so Hyprland sends it Ctrl+Shift+V (foot's clipboard paste) instead.
--- Enabled only while foot has focus, so right-click elsewhere is untouched.
+-- Right-click pastes the clipboard in foot, which can't bind that to a mouse button itself
 local footPaste = hl.bind("mouse:273", hl.dsp.send_shortcut({ mods = "CTRL SHIFT", key = "V" }), { description = "Foot: paste clipboard" })
 footPaste:set_enabled(false)
 hl.on("window.active", function(window)
   footPaste:set_enabled(window ~= nil and window.class == "foot")
 end)
 
--- App shortcuts on keys Dux leaves free.
-hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"), { description = "App: Firefox" })
-
--- Scroll overview keybind for in game
-hl.bind("ALT + TAB", function() hl.plugin.scrolloverview.overview("toggle all") end, { description = "Overview: toggle" })
-
--- Login layout: btop above the snglrtty visualizer on the left, a terminal (fastfetch) on
--- the right. Each window opens only after the previous one is placed, so the columns
--- come out the same every time. The app-ids only mark these windows for this sequence.
+-- Login layout: btop above snglrtty on the left, terminal on the right
+-- Each window opens the next, so the order is always the same
 hl.on("hyprland.start", function()
   hl.exec_cmd("foot --app-id=login-btop btop")
 end)
@@ -88,7 +77,7 @@ hl.on("window.open", function(window)
   if window.class == "login-btop" then
     hl.exec_cmd("foot --app-id=login-visualizer snglrtty")
   elseif window.class == "login-visualizer" then
-    -- The visualizer opened as its own column; pull it under btop, then open the right side
+    -- Move snglrtty under btop
     hl.dispatch(hl.dsp.focus({ window = "class:^login-btop$" }))
     hl.dispatch(hl.dsp.layout("consume"))
     hl.exec_cmd("foot")
