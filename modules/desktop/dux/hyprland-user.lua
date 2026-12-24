@@ -48,6 +48,7 @@ local fkeyBinds = {
   hl.bind("F1", hl.dsp.focus({ direction = "l" }), { description = "Mouse: focus left" }),
   hl.bind("F3", hl.dsp.focus({ direction = "r" }), { description = "Mouse: focus right" }),
   hl.bind("F2", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }), { description = "Mouse: toggle fullscreen" }),
+  hl.bind("F4", hl.dsp.exec_cmd("firefox"), { description = "App: Firefox" }),
   hl.bind("F8", hl.dsp.window.close(), { description = "Mouse: close window" }),
   -- Scroll overview plugin (loaded in home.nix)
   hl.bind("F5", function() hl.plugin.scrolloverview.overview("toggle all") end, { description = "Overview: toggle" }),
@@ -93,5 +94,3 @@ end)
 
 -- Light blur behind translucent windows (default size is 8)
 hl.config({ decoration = { blur = { size = 1 } } })
-
--- find terminal application launcher which I can configure
