@@ -1,0 +1,12 @@
+{
+  "configVersion": 7,
+  "wallpaperTransition": "pixelate",
+  "desktopWidgetInstancePositions": {
+    "lock_clock": {
+      "_synced": {"width":584.84375,"height":314.32421875,"x":0.009375,"y":0,"anchorY":"center"}
+    },
+    "lock_date": {
+      "_synced": {"width":138.5234375,"height":32.90234375,"x":0.056585693359375,"y":0.06794840494791667,"anchorY":"center"}
+    }
+  }
+}

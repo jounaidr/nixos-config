@@ -54,6 +54,12 @@ let
     substitute ${stock}/hypr-binds.lua $out/binds.lua \
       --replace-fail '{{TERMINAL_COMMAND}}' '${terminal}'
   '';
+
+  # Wallpaper is set here because because Dux needs its full path
+  wallpaper = "${config.home.homeDirectory}/Pictures/Wallpapers/gundam.png";
+  session = pkgs.writeText "session.json" (
+    builtins.toJSON (pkgs.lib.importJSON ./session.json // { wallpaperPath = wallpaper; })
+  );
 in
 {
   home.packages = with pkgs; [
@@ -72,6 +78,16 @@ in
       target="$HOME/.config/hypr/dms/$(basename "$file")"
       [ -s "$target" ] || run install -m 644 "$file" "$target"
     done
+  '';
+
+  # Dux settings menu: starting values for new machines, owned by Dux once copied
+  home.activation.duxSettingsDefaults = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+    settings="$HOME/.config/dms/settings.json"
+    session="$HOME/.local/state/dms/session.json"
+    run mkdir -p "$(dirname "$settings")" "$(dirname "$session")" "$(dirname "${wallpaper}")"
+    [ -s "$settings" ] || run install -m 644 ${./settings.json} "$settings"
+    [ -s "$session" ] || run install -m 644 ${session} "$session"
+    [ -s "${wallpaper}" ] || run install -m 644 ${./gundam.png} "${wallpaper}"
   '';
 
   # Terminal: translucent foot, colours from Dux (include must stay last)
