@@ -1,4 +1,4 @@
-# Battle.net and WoW through Proton-GE (umu-run), launched though CLI
+# Battle.net through Proton-GE (umu-run), launched through CLI; games start from its Play button
 # The Wine prefix, Battle.net login and game files are in ~/Games
 { pkgs, ... }:
 let
@@ -28,30 +28,7 @@ let
       exec umu-run "$app" "$@"
     '';
   };
-
-  # `wow [classic|era|anniversary|forever]`: Battle.net, straight into that game
-  wow = pkgs.writeShellApplication {
-    name = "wow";
-    runtimeInputs = [ battlenet ];
-    text = ''
-      # Battle.net product codes, as listed in the WoW folder's .product.db
-      case "''${1:-classic}" in
-        classic) uid=wow_classic ;;
-        era) uid=wow_classic_era ;;
-        anniversary) uid=wow_classic_anniversary ;;
-        forever) uid=wowf ;;
-        *)
-          echo "usage: wow [classic|era|anniversary|forever]" >&2
-          exit 1
-          ;;
-      esac
-      exec battlenet --exec="launch_uid $uid"
-    '';
-  };
 in
 {
-  environment.systemPackages = [
-    battlenet
-    wow
-  ];
+  environment.systemPackages = [ battlenet ];
 }
