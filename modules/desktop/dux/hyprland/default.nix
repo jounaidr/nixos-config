@@ -4,7 +4,7 @@ let
   # Dux stock Hyprland config
   stock = "${pkgs.dux-shell.src}/core/internal/config/embedded";
 
-  scrollOverview = pkgs.callPackage ../../../pkgs/scroll-overview.nix {
+  scrollOverview = pkgs.callPackage ../../../../pkgs/scroll-overview.nix {
     src = inputs.scroll-overview;
   };
 

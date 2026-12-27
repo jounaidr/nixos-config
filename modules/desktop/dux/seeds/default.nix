@@ -18,7 +18,7 @@ let
   # Wallpaper is set here because because Dux needs its full path
   wallpaper = "${config.home.homeDirectory}/Pictures/Wallpapers/gundam.png";
   session = pkgs.writeText "session.json" (
-    builtins.toJSON (pkgs.lib.importJSON ./seeds/session.json // { wallpaperPath = wallpaper; })
+    builtins.toJSON (pkgs.lib.importJSON ./session.json // { wallpaperPath = wallpaper; })
   );
 in
 {
@@ -36,8 +36,8 @@ in
     settings="$HOME/.config/dms/settings.json"
     session="$HOME/.local/state/dms/session.json"
     run mkdir -p "$(dirname "$settings")" "$(dirname "$session")" "$(dirname "${wallpaper}")"
-    [ -s "$settings" ] || run install -m 644 ${./seeds/settings.json} "$settings"
+    [ -s "$settings" ] || run install -m 644 ${./settings.json} "$settings"
     [ -s "$session" ] || run install -m 644 ${session} "$session"
-    [ -s "${wallpaper}" ] || run install -m 644 ${./seeds/gundam.png} "${wallpaper}"
+    [ -s "${wallpaper}" ] || run install -m 644 ${./gundam.png} "${wallpaper}"
   '';
 }

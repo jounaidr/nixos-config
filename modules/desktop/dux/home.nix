@@ -2,9 +2,9 @@
 { pkgs, ... }:
 {
   imports = [
-    ./hyprland.nix
-    ./seeds.nix
-    ./terminal.nix
+    ./hyprland
+    ./seeds
+    ./terminal
   ];
 
   home.packages = with pkgs; [
