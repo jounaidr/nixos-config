@@ -18,7 +18,8 @@ Declarative configuration for personal NixOS machines. Desktop session includes 
 │   ├── hardware/             Drivers and device tools
 │   ├── gaming/               Steam and Proton, one file per other launcher (e.g. Battle.net)
 │   └── <feature>.nix         Self-contained features
-└── home/                     User environment (Home Manager)
+├── home/                     User environment (Home Manager)
+└── pkgs/                     Packages we build ourselves, one file each
 ```
 
 ## Usage

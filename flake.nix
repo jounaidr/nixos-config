@@ -9,13 +9,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Source only; built against pkgs.hyprland in modules/desktop/dux/hyprland.nix
+    # Source only; built against pkgs.hyprland in pkgs/scroll-overview.nix
     scroll-overview = {
       url = "github:yayuuu/hyprland-scroll-overview";
       flake = false;
     };
 
-    # Source only; built with our pkgs in home/snglrtty.nix
+    # Source only; built with our pkgs in pkgs/snglrtty.nix
     snglrtty = {
       url = "github:the-unknown/snglrtty";
       flake = false;
