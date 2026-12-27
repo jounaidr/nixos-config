@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Source only; built against pkgs.hyprland in modules/desktop/dux/home.nix
+    # Source only; built against pkgs.hyprland in modules/desktop/dux/hyprland.nix
     scroll-overview = {
       url = "github:yayuuu/hyprland-scroll-overview";
       flake = false;
