@@ -4,7 +4,6 @@
     ./hardware-configuration.nix
 
     ../../modules/core
-    ../../modules/desktop/plasma.nix
     ../../modules/desktop/dux
     ../../modules/hardware/bluetooth.nix
     ../../modules/hardware/nvidia.nix

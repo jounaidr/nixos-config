@@ -1,14 +1,8 @@
 # Shared desktop environment config
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 {
   services.xserver.xkb.layout = "gb";
   security.rtkit.enable = true;
-
-  # Login screen unless the desktop brings its own
-  services.displayManager.sddm = {
-    enable = lib.mkDefault true;
-    wayland.enable = true;
-  };
 
   services.pipewire = {
     enable = true;
