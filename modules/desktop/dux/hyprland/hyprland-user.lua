@@ -11,6 +11,13 @@ hl.window_rule({
   idle_inhibit = "focus",
 })
 
+-- Battle.net opens on an empty workspace; games started from it open there too
+hl.window_rule({
+  name = "battlenet-workspace",
+  match = { class = "^steam_app_battlenet$", title = "^Battle\\.net( Login)?$" }, -- title excludes its popups and games
+  workspace = "empty",
+})
+
 -- Firefox Picture-in-Picture: small, top-right, on every workspace
 hl.window_rule({
   name = "firefox-pip",
