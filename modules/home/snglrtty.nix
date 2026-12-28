@@ -2,6 +2,6 @@
 { pkgs, inputs, ... }:
 {
   home.packages = [
-    (pkgs.callPackage ../pkgs/snglrtty.nix { src = inputs.snglrtty; })
+    (pkgs.callPackage ../../pkgs/snglrtty.nix { src = inputs.snglrtty; })
   ];
 }

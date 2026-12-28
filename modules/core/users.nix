@@ -1,4 +1,4 @@
-# Primary user account and Home Manager environment (../../home)
+# Primary user account and Home Manager environment (../home)
 {
   inputs,
   pkgs,
@@ -25,6 +25,6 @@
     useUserPackages = true;
     backupFileExtension = "backup";
     extraSpecialArgs = { inherit inputs user; };
-    users.${user} = import ../../home;
+    users.${user} = import ../home;
   };
 }
