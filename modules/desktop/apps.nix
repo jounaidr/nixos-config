@@ -1,6 +1,11 @@
 # Graphical apps for every desktop added through common.nix.
-{ ... }:
+{ pkgs, ... }:
 {
+  home.packages = with pkgs; [
+    loupe # images ("Image Viewer" in the app menu)
+    papers # PDFs ("Document Viewer" in the app menu)
+  ];
+
   programs.firefox = {
     enable = true;
     # Enterprise policies: https://firefox-admin-docs.mozilla.org/reference/policies/
