@@ -5,6 +5,7 @@
 
     ../../modules/core
     ../../modules/desktop/dux
+    ../../modules/apps
     ../../modules/hardware/bluetooth.nix
     ../../modules/hardware/nvidia.nix
     ../../modules/hardware/corsair.nix

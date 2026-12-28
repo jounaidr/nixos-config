@@ -1,11 +1,5 @@
-# Graphical apps for every desktop added through common.nix.
-{ pkgs, ... }:
+# Firefox and its policies.
 {
-  home.packages = with pkgs; [
-    loupe # images ("Image Viewer" in the app menu)
-    papers # PDFs ("Document Viewer" in the app menu)
-  ];
-
   programs.firefox = {
     enable = true;
     # Enterprise policies: https://firefox-admin-docs.mozilla.org/reference/policies/
@@ -21,7 +15,4 @@
       };
     };
   };
-
-  # VS Code; extensions come from the marketplace via Settings Sync
-  programs.vscode.enable = true;
 }
