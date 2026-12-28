@@ -19,6 +19,7 @@
   console.keyMap = "uk";
 
   zramSwap.enable = true; # Compressed swap RAM
+  services.fwupd.enable = true; # Firmware updates: fwupdmgr update
 
   environment.systemPackages = with pkgs; [
     curl

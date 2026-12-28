@@ -10,8 +10,13 @@
 
   programs.dux-shell.enable = true;
 
-  # Dux's own login screen (greetd) instead of SDDM, so login looks like the desktop
-  services.displayManager.sddm.enable = false;
+  # Services Dux's widgets rely on; its module doesn't enable them itself
+  services.udisks2.enable = true; # mounting USB sticks and other drives
+  services.upower.enable = true; # battery levels
+  services.power-profiles-daemon.enable = true; # power profile switcher
+  services.geoclue2.enable = true; # location, e.g. for automatic night mode
+
+  # Dux's own login screen (greetd), so login looks like the desktop
   services.displayManager.dux-greeter = {
     enable = true;
     compositor.name = "hyprland";
