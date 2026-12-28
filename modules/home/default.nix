@@ -6,7 +6,7 @@
     ./git.nix
     ./ssh.nix
     ./dev.nix
-    ./editor.nix
+    ./vim.nix
     ./snglrtty.nix
   ];
 
