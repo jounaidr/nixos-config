@@ -1,4 +1,4 @@
-# Stormwind: settings outside Nix
+# BIOS/firmware settings
 
 BIOS/firmware changes and other machine settings the Nix config can't manage.
 Newest first. Each entry: hardware, setting, how to change it, why.
@@ -8,7 +8,9 @@ Newest first. Each entry: hardware, setting, how to change it, why.
 Gigabyte Z390 AORUS ULTRA, BIOS F8 (06/05/2019).
 Enter setup: tap `Del` at the Gigabyte logo; `F2` toggles Easy/Advanced mode.
 
-## RAM: XMP Profile 1 (2133 → 3200 MT/s)
+---
+
+### RAM: XMP Profile 1 (2133 → 3200 MT/s)
 
 - **Hardware:** Corsair Vengeance RGB Pro, 16GB (2×8GB) DDR4, part `CMW16GX4M2C3200C16` (on the module sticker).
 - **Setting:** Extreme Memory Profile (X.M.P.): Disabled → **Profile 1**.
