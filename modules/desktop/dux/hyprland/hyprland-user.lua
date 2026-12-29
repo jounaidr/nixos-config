@@ -61,7 +61,43 @@ local fkeyBinds = {
 }
 -- Keyboard shortcuts, active everywhere; check Dux's binds before adding a key
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"), { description = "App: Firefox" })
-hl.bind("ALT + TAB", function() hl.plugin.scrolloverview.overview("toggle all") end, { description = "Overview: toggle" })
+
+-- Alt+Tab like Windows: hold Alt, Tab steps right through every window and loops, releasing Alt picks
+local altTabbing = false
+hl.bind("ALT + TAB", function()
+  hl.plugin.scrolloverview.overview("on all")
+  altTabbing = true
+
+  local windows = {}
+  for _, window in ipairs(hl.get_windows()) do
+    -- The overview doesn't show these
+    if not (window.hidden or window.pinned or window.workspace.special) then
+      table.insert(windows, window)
+    end
+  end
+  -- Same order as the overview: by workspace, then left to right, then top to bottom
+  table.sort(windows, function(a, b)
+    local aWorkspace, bWorkspace = a.workspace.id or 0, b.workspace.id or 0 -- named workspaces have no id
+    if aWorkspace ~= bWorkspace then return aWorkspace < bWorkspace end
+    if a.at.x ~= b.at.x then return a.at.x < b.at.x end
+    return a.at.y < b.at.y
+  end)
+
+  local current = 0
+  for i, window in ipairs(windows) do
+    if window.active then current = i end
+  end
+  if #windows > 0 then
+    hl.dispatch(hl.dsp.focus({ window = windows[current % #windows + 1] }))
+  end
+end, { description = "Overview: next window" })
+-- non_consuming, or apps would never see Alt being pressed
+hl.bind("ALT + ALT_L", function()
+  if altTabbing then
+    altTabbing = false
+    hl.plugin.scrolloverview.overview("off all")
+  end
+end, { release = true, transparent = true, non_consuming = true, ignore_mods = true, description = "Overview: pick window" })
 
 -- Proton games all have a steam_app_* class
 hl.on("window.active", function(window)
